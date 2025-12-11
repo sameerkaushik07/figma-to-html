@@ -1,0 +1,272 @@
+/* General Body & Typography */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.highlight {
+    color: #007bff; /* A generic highlight color */
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* --- 1. HEADER --- */
+.navbar {
+    background-color: #fff;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e9ecef;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px;
+}
+
+.nav-links a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+}
+
+.cta-buttons .btn-login {
+    margin-right: 10px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.cta-buttons .btn-contact {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* --- 2. HERO SECTION --- */
+.hero-section {
+    text-align: center;
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: #6c757d;
+    margin-bottom: 30px;
+}
+
+.hero-cta .btn-get-started {
+    background-color: #28a745;
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.hero-cta .btn-book-demo {
+    background-color: #f8f9fa;
+    color: #333;
+    padding: 15px 30px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-integrations {
+    margin-top: 40px;
+}
+
+.hero-integrations img {
+    height: 50px;
+}
+
+/* --- 3. CHALLENGES SECTION --- */
+.challenges-section {
+    padding: 80px 0;
+}
+
+.comparison-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.comparison-card {
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.card-screenshot {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.card-header-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.comparison-list {
+    list-style: none;
+    padding: 0;
+}
+
+.comparison-point {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.status-icon, .status-check {
+    margin-right: 15px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.status-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.status-check {
+    color: #28a745; /* Green checkmark */
+}
+
+.highlight-tag {
+    display: block;
+    font-size: 0.9rem;
+    color: #dc3545; /* Red highlight */
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.save-monthly-text {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 50px;
+}
+
+.solution-cta {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* --- Add other section styles here --- */
+
+/* --- 7. FOOTER --- */
+.main-footer {
+    background-color: #343a40;
+    color: #fff;
+    padding: 50px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.footer-col h4 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li a {
+    color: #adb5bd;
+    text-decoration: none;
+    line-height: 2;
+}
+
+.footer-bottom {
+    border-top: 1px solid #495057;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.legal-links a {
+    color: #adb5bd;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* --- 8. FLOATING CTAs --- */
+.floating-ctas {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1001;
+}
+
+.floating-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    text-decoration: none;
+}
+
+.red-btn {
+    background-color: #dc3545;
+}
+
+.green-btn {
+    background-color: #28a745;
+}
+
+.floating-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.floating-icon-placeholder {
+    font-size: 24px;
+}
