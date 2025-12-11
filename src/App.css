@@ -96,68 +96,69 @@ a {
 .navbar {
     padding: 12px 0;
     background-color: #ffffff;
-    border-bottom: 1px solid var(--border-light, #f0f0f0);
+    border-bottom: 1px solid var(--border-light);
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* Slightly stronger shadow */
 }
 
 .navbar .container {
-    max-width: 1200px; /* Assuming a max width for the content */
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
 .navbar-content {
+    width: 100%;
     display: flex;
-    align-items: center;
+    align-items: center; /* Vertically align all children */
     justify-content: space-between;
-    gap: 20px; /* Reduced gap for better fit */
+    gap: 20px;
 }
 
 /* Logo Styling */
 .logo {
     flex-shrink: 0;
-    display: flex; /* Assuming the logo is an image next to the text "LEADCRM.IO" */
+    display: flex;
     align-items: center;
 }
 
-.logo .logo-img {
+.logo img { /* Updated selector to target the image directly */
     height: 32px;
     width: auto;
-    /* You may need to replace the image with the one from the provided file */
 }
 
-
-/* Navigation Links Styling */
+/* Navigation Links Styling (Desktop) */
 .nav-links {
     display: flex;
     gap: 32px;
-    flex-grow: 1; /* Allow it to take up available space */
-    justify-content: flex-start;
-    padding-left: 40px; /* Space between logo and nav links */
+    flex-grow: 1; 
+    justify-content: center; /* Center links within their available space */
+    padding: 0 40px; /* Space on both sides for centering */
 }
 
 .nav-links a {
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-dark, #555); /* Use a darker color for the links */
-    display: flex; /* For aligning text and dropdown icon */
+    color: var(--text-dark); 
+    display: flex;
     align-items: center;
+    text-decoration: none;
+    transition: color 0.2s;
 }
 
 .nav-links a:hover {
-    color: var(--primary-cyan, #3E97B1);
+    color: var(--primary-cyan);
 }
 
 .dropdown-arrow {
-    font-size: 8px; /* Make the arrow smaller */
+    font-weight: bold;
+    font-size: 8px;
     margin-left: 5px;
     opacity: 0.7;
-    line-height: 1; /* Center the small arrow */
+    line-height: 1;
 }
-
 
 /* Action Buttons Styling */
 .header-actions {
@@ -170,96 +171,118 @@ a {
 .btn {
     font-size: 14px;
     font-weight: 600;
-    padding: 10px 20px; /* Adjusted padding to match the visual size in the image */
-    border-radius: 4px; /* Slightly squarer than 20px for the primary button */
+    padding: 10px 20px;
+    border-radius: 4px;
     text-decoration: none;
     transition: all 0.2s ease-in-out;
+    white-space: nowrap; /* Prevent buttons from breaking onto multiple lines */
 }
 
-/* 1. Primary Button (Blue Filled) - "Get Your Free Account" */
+/* Primary Button */
 .btn-primary {
     color: white;
-    background-color: var(--primary-blue, #3E97B1);
-    border: 1px solid var(--primary-blue, #3E97B1);
-    border-radius: 4px; /* Slightly squarer, as seen in the image */
-    box-shadow: none; /* No visible shadow in the image */
+    background-color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
 }
 
 .btn-primary:hover {
-    background-color: #358094; /* Slightly darker hover */
+    background-color: #358094; 
     border-color: #358094;
 }
 
-/* 2. Secondary Button (White Outlined) - "Login" */
+/* Secondary Button */
 .btn-secondary {
-    color: var(--primary-blue, #3E97B1);
+    color: var(--primary-blue);
     background-color: white;
-    border: 1px solid var(--primary-blue, #3E97B1);
-    border-radius: 4px; /* Matches the image */
-    padding: 10px 18px; /* Slightly adjusted for icon */
+    border: 1px solid var(--primary-blue);
+    padding: 10px 18px; 
     display: flex;
     align-items: center;
 }
 
 .btn-secondary:hover {
-    background-color: #f7fbfd; /* Light background on hover */
+    background-color: #f7fbfd;
 }
 
 .login-icon {
     font-weight: 900;
     margin-right: 5px;
-    font-size: 18px; /* Visually match the size of the icon */
+    font-size: 18px; 
     line-height: 1;
 }
 
-/* --- RESPONSIVENESS (Media Queries) --- */
+/* --- Mobile Menu Toggler (New Addition for Responsiveness) --- */
+.menu-toggle {
+    display: none; /* Hidden by default on desktop */
+    cursor: pointer;
+    font-size: 24px;
+    color: var(--text-dark);
+}
 
-/* Tablet and Smaller Desktops (768px - 1024px) */
+
+/* ======================================= */
+/* 💻 MEDIA QUERIES FOR RESPONSIVENESS */
+/* ======================================= */
+
+/* --- Tablet and Smaller Desktops (max-width: 1024px) --- */
 @media (max-width: 1024px) {
     .nav-links {
-        gap: 20px;
-        padding-left: 20px;
+        gap: 15px; /* Reduce gap to fit more links */
+        padding: 0 10px;
     }
 
     .nav-links a,
     .btn {
         font-size: 13px;
     }
+    
+    .btn {
+        padding: 8px 15px; /* Smaller padding for smaller buttons */
+    }
 }
 
-/* Mobile (Less than 768px) */
+/* --- Mobile (max-width: 768px) --- */
 @media (max-width: 768px) {
+    /* Show the hamburger menu icon (Assuming you add this to the JSX) */
+    .menu-toggle {
+        display: block; 
+    }
+
     .navbar-content {
-        /* Stack logo and navigation/actions vertically for mobile, or simplify */
-        flex-wrap: wrap; 
-        justify-content: space-around;
-    }
-
-    .logo {
-        width: 100%; /* Logo takes full width on top */
-        margin-bottom: 10px;
-        justify-content: center; /* Center the logo */
-    }
-
-    .nav-links {
-        display: none; /* Hide navigation links on small screens to save space */
-        /* You would typically use a hamburger menu icon to toggle visibility */
+        /* Align logo left, toggler right, and hide other content */
+        justify-content: space-between;
     }
     
-    .header-actions {
-        /* Action buttons are displayed side-by-side or stacked if needed */
-        width: 100%;
-        justify-content: center;
-        gap: 8px; /* Reduce gap on mobile */
+    /* HIDE main navigation links on mobile */
+    .nav-links {
+        display: none; 
     }
 
-    .btn {
-        flex-grow: 1; /* Allow buttons to grow to fill the width */
-        text-align: center;
-        max-width: 48%; /* Keep them side by side */
-        padding: 8px 10px;
-        font-size: 14px;
+    /* ACTION BUTTONS: Hide them initially and display them only in the toggled menu (standard practice) */
+    .header-actions {
+        display: none;
     }
+
+    /* --- If you MUST keep the buttons on the same line as the logo (not recommended for UX) --- */
+    /*
+    .navbar-content {
+        flex-wrap: wrap; 
+        justify-content: space-between;
+    }
+    .header-actions {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+    .btn {
+        flex-grow: 1; 
+        text-align: center;
+        max-width: 49%; 
+        padding: 10px 10px;
+        font-size: 13px;
+    }
+    */
 }
 /* .navbar {
     padding: 12px 0;
@@ -342,72 +365,260 @@ a {
 
 /* === HERO SECTION === */
 .hero-section {
-    padding: 80px 0;
-    background: linear-gradient(180deg, var(--bg-light-blue) 0%, var(--bg-white) 100%);
+    
+    padding: 15px 10px 10px 0px; /* Adjust padding to match visual spacing */
+    background-color: #f7f7f7; /* Light background */
     text-align: center;
+    font-family: 'Inter', sans-serif; /* Use a modern, crisp font */
 }
 
 .hero-content {
-    max-width: 700px;
+    max-width: 900px;
     margin: 0 auto;
 }
 
-.hero-title {
-    font-size: 48px;
-    font-weight: 800;
-    line-height: 1.2;
-    color: var(--text-dark);
-    margin-bottom: 20px;
+/* --- Top Badge --- */
+.top-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    margin-bottom: 24px;
+    background-color: #fff;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 }
 
+.top-badge .logo-emoji {
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+/* --- Title and Subtitle --- */
+.hero-title {
+    font-size: 52px; /* Large font size */
+    font-weight: 800; /* Extra bold */
+    line-height: 1.15;
+    color: var(--color-text-dark);
+    margin-bottom: 16px;
+}
+
+
+
 .highlight-text {
-    color: var(--primary-cyan);
-    font-weight: 700;
+    /* Create the yellow-to-blue gradient highlight on 'Both Ways' */
+   color: rgb(75, 75, 181);
+   
+   
+    font-weight: 800;
 }
 
 .hero-subtitle {
     font-size: 18px;
-    color: var(--text-light);
-    margin-bottom: 32px;
+    color: var(--color-text-subtle);
+    line-height: 1.5;
+    margin-bottom: 40px;
 }
 
-.hero-buttons {
+/* --- Works With Logos Block --- */
+.works-with-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    padding: 16px;
+    border-radius: 20px;
+    /* Main gradient background for the logos block */
+    background: linear-gradient(135deg, #e0e7ff 0%, #fff 100%);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    position: relative; /* Context for absolute positioning if needed */
+}
+
+.works-with-label {
+    position: relative;
+    top: -35px; /* Pull it up above the main container */
+    padding: 8px 20px;
+    background-color: #fff;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.crm-logos {
     display: flex;
     gap: 16px;
-    justify-content: center;
-    margin-bottom: 32px;
+    margin-top: -15px; /* Adjust spacing after the label */
 }
 
-.hero-badges {
-    margin-bottom: 20px;
-}
-
-.badge {
-    display: inline-block;
-    padding: 8px 16px;
-    background-color: #f0f0f0;
-    border-radius: 20px;
-    font-size: 13px;
-    color: var(--text-light);
-    font-weight: 500;
-    border: 1px solid #e8e8e8;
-}
-
-.hero-icons {
+.crm-logo-pill {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
     display: flex;
-    gap: 24px;
+    align-items: center;
     justify-content: center;
-    margin-top: 24px;
+    padding: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.integration-icon {
-    font-size: 32px;
+/* CRM Logo Backgrounds - Note: The image shows icons with white rings and gradient backdrop */
+/* We'll use a single background color here for the pill to simplify, matching the visual intent */
+.crm-logo-pill svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* The actual image shows three distinct colors, which are hard to replicate exactly with simple emoji/placeholders.
+   The current placeholder JSX/CSS will be close enough to convey the idea.
+   The logos in the image are NOT simple circles, they have distinct brand styles.
+*/
+
+/* --- Ratings and Buttons --- */
+.ratings-and-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 32px; /* Space between the two rating blocks */
+    margin-bottom: 30px;
+}
+
+.rating-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid #e0e7ff;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.rating-emoji {
+    font-size: 18px;
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+}
+
+.star-rating span:first-child {
+    color: gold; /* Yellow stars */
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.rating-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-subtle);
+    margin-top: 2px;
+}
+
+/* --- Action Buttons (Chrome Web Store and Free Trial) --- */
+.action-buttons {
+    margin: 5px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 60px;
+}
+
+.btn-dark-badge {
+    /* Style for the 'Available in Chrome Web Store' button */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    min-width: 200px;
+    background-color: #212529; /* Dark background */
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-dark-badge strong {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.btn-success {
+    /* Style for the 'Get a Free Trial Now!' button */
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 30px;
+    min-width: 200px;
+    background-color: var(--color-button-success); /* Light green */
+    color: var(--color-text-dark);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success:hover {
+    background-color: var(--color-button-success-hover);
+}
+
+/* --- Footer Features --- */
+.footer-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px; /* Space between feature items */
+    padding: 10px 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-subtle);
+}
+
+.feature-item strong {
+    color: var(--color-text-dark); /* Darken the emphasized text */
+    font-weight: 700;
+}
+
+.feature-icon {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+/* Specific icon adjustments to match the design's alignment and color/shadow */
+.feature-item:nth-child(2) .feature-icon { /* One click push to CRM */
+    transform: rotate(-45deg); /* Visually similar to the hand icon in the image */
 }
 
 /* === CHALLENGES SECTION === */
 .challenges-section {
     padding: 80px 0;
     background-color: var(--bg-light);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* Base horizontal padding */
 }
 
 .section-title {
@@ -420,7 +631,7 @@ a {
 
 .comparison-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* Default: Two columns */
     gap: 30px;
     margin-bottom: 40px;
 }
@@ -430,6 +641,8 @@ a {
     border-radius: var(--border-radius-lg);
     padding: 32px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    display: flex; /* Flex container for content */
+    flex-direction: column;
 }
 
 .comparison-image {
@@ -449,13 +662,8 @@ a {
     gap: 12px;
 }
 
-.without-crm .comparison-title {
-    color: #cc005f;
-}
-
-.with-crm .comparison-title {
-    color: var(--primary-green);
-}
+.without-crm .comparison-title { color: #cc005f; }
+.with-crm .comparison-title { color: var(--primary-green); }
 
 .comparison-badge {
     font-size: 12px;
@@ -464,10 +672,14 @@ a {
     color: var(--primary-green);
     padding: 4px 12px;
     border-radius: 16px;
+    flex-shrink: 0; /* Prevents badge from shrinking on small screens */
 }
 
 .comparison-list {
     list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Ensures lists push to fill space, keeping card height uniform */
 }
 
 .comparison-item {
@@ -479,35 +691,16 @@ a {
     line-height: 1.5;
 }
 
-.item-check,
-.item-x {
-    flex-shrink: 0;
-    font-weight: 700;
-    font-size: 16px;
-}
-
-.item-check {
-    color: var(--primary-green);
-}
-
-.item-x {
-    color: #cc005f;
-}
-
-.item-content {
-    flex: 1;
-}
-
 .item-highlight {
-    display: block;
+    display: inline; /* Changed from block to inline for better flow on small screens */
     font-size: 12px;
     font-weight: 600;
     background-color: #ffe0e0;
     color: #cc005f;
-    padding: 2px 8px;
+    padding: 2px 6px;
     border-radius: 4px;
-    margin-top: 4px;
-    width: fit-content;
+    margin-left: 8px; /* Added spacing from the main text */
+    /* Removed width: fit-content to allow inline flow */
 }
 
 .savings-text {
@@ -518,13 +711,445 @@ a {
     margin-bottom: 24px;
 }
 
-.cta-button-group {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    margin-top: 32px;
+/* Primary Button Styling (Added for completeness) */
+.btn-primary {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--primary-green); /* Assuming a green button for CTA */
+    color: var(--bg-white);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: var(--border-radius-md);
+    transition: background-color 0.2s;
+}
+.btn-primary:hover {
+    background-color: #047857; /* Darker shade on hover */
 }
 
+
+/* ======================================= */
+/* 💻 MEDIA QUERIES FOR RESPONSIVENESS */
+/* ======================================= */
+
+
+/* --- 992px Breakpoint (Tablet/Smaller Desktops) --- */
+@media (max-width: 992px) {
+    .challenges-section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .comparison-grid {
+        gap: 20px;
+    }
+    
+    .comparison-card {
+        padding: 24px;
+    }
+
+    .comparison-title {
+        font-size: 20px;
+    }
+
+    .comparison-item {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+    
+    .item-highlight {
+        font-size: 11px;
+        padding: 1px 4px;
+        /* Revert to display: block on narrower cards to ensure readability */
+        display: block; 
+        margin-top: 4px;
+        margin-left: 0;
+    }
+
+    .savings-text {
+        font-size: 18px;
+    }
+}
+
+/* --- 600px Breakpoint (Mobile Phones) --- */
+@media (max-width: 600px) {
+    .challenges-section {
+        padding: 40px 0;
+    }
+
+    .section-title {
+        font-size: 28px;
+        margin-bottom: 30px;
+        line-height: 1.2;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr; /* Critical: Stack cards vertically */
+        gap: 20px;
+    }
+
+    .comparison-card {
+        padding: 20px;
+    }
+
+    .comparison-title {
+        font-size: 22px;
+        /* Ensure the title and badge wrap gracefully */
+        flex-wrap: wrap; 
+    }
+    
+    .comparison-badge {
+        margin-top: 5px; /* Add space when wrapped below title */
+    }
+
+    .comparison-item {
+        font-size: 15px;
+    }
+
+    .item-highlight {
+        font-size: 12px;
+        display: inline-block; /* Ensure highlight wraps properly within the content block */
+        margin-left: 5px;
+    }
+
+    .savings-text {
+        font-size: 16px;
+    }
+
+    .btn-primary {
+        width: 100%; /* Make CTA button full width */
+        text-align: center;
+        padding: 14px;
+    }
+    .cta-button-group {
+        flex-direction: column; /* Stack buttons if there were more than one */
+        gap: 10px;
+    }
+}
+
+.complete-solutions-section {
+    padding: 40px 0;
+    background-color: var(--bg-light);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header --- */
+.solutions-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.solutions-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.solutions-subtitle {
+    font-size: 18px;
+    color: var(--text-light);
+}
+
+/* --- Top Feature Bar --- */
+.top-features-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    margin-bottom: 40px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 16px;
+    gap: 10px; /* Gap between cards */
+}
+
+.top-solution-card {
+    display: flex;
+    align-items: center;
+    margin: 0 10px;
+    text-align: center;
+    padding: 8px 0;
+}
+
+.top-solution-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+}
+
+.top-solution-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-dark);
+    white-space: nowrap; /* Prevent title breaking lines prematurely */
+}
+
+/* --- Data Banner --- */
+.data-banner-wrapper {
+    margin-bottom: 40px;
+}
+
+.data-banner-text {
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.data-banner-highlight {
+    background-color: #ffdddd;
+    color: var(--primary-error);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-block; /* Helps with wrapping */
+}
+
+/* --- Main Content Grid (Desktop Layout) --- */
+.main-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 40px;
+    background-color: var(--bg-comparison-wrapper);
+    padding: 30px;
+    border-radius: var(--border-radius-lg);
+}
+
+.enrichment-card,
+.waterfall-card {
+    background-color: var(--bg-white);
+    padding: 20px;
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.enrichment-card-title,
+.waterfall-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.waterfall-highlight {
+    color: var(--primary-blue);
+}
+
+.enrichment-cta-link {
+    color: var(--primary-blue);
+    text-decoration: none;
+    margin-bottom: 20px;
+    display: block;
+    font-weight: 500;
+}
+
+.enrichment-demo-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.demo-box {
+    width: 50%;
+    padding: 15px;
+    border-radius: 8px;
+    /* Styles specific to demo boxes */
+}
+.demo-box-verified { background-color: #e6ffe6; }
+.demo-box-filters { background-color: #e6f7ff; }
+
+.demo-box-badge {
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: var(--text-dark);
+}
+
+.demo-contact-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.demo-contact-detail {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+
+/* --- Waterfall Diagram Styling --- */
+.waterfall-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.waterfall-step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    justify-content: center;
+}
+
+.vendor-label {
+    font-weight: bold;
+    margin-right: 10px;
+    width: 60px; /* Fixed width for better alignment */
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.tool-badge {
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.step-result {
+    margin-left: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    flex-grow: 1; /* Allows result to take remaining space */
+    text-align: left;
+}
+
+.step-result.success { color: var(--primary-success); }
+.step-result.failure { color: var(--primary-error); }
+
+.waterfall-connector {
+    width: 2px;
+    height: 15px;
+    background-color: #ccc;
+}
+
+
+/* ======================================= */
+/* 💻 MEDIA QUERIES FOR RESPONSIVENESS */
+/* ======================================= */
+
+/* --- Tablet Breakpoint (max-width: 900px) --- */
+@media (max-width: 900px) {
+    .solutions-title {
+        font-size: 26px;
+    }
+    
+    .solutions-subtitle {
+        font-size: 16px;
+    }
+
+    .top-features-bar {
+        /* Allow features to stack/wrap more easily */
+        justify-content: space-around;
+        padding: 10px 0;
+    }
+
+    .main-content-grid {
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .enrichment-card-title,
+    .waterfall-card-title {
+        font-size: 18px;
+    }
+
+    .enrichment-demo-row {
+        flex-direction: column; /* Stack the two demo boxes */
+        gap: 10px;
+    }
+
+    .demo-box {
+        width: 100%;
+    }
+
+    /* Adjust Waterfall Diagram for less horizontal space */
+    .vendor-label {
+        width: 50px;
+    }
+    .waterfall-step {
+        justify-content: space-between;
+        gap: 5px;
+    }
+    .tool-badge {
+        padding: 4px 8px;
+    }
+}
+
+/* --- Mobile Breakpoint (max-width: 600px) --- */
+@media (max-width: 600px) {
+    .complete-solutions-section {
+        padding: 30px 0;
+    }
+
+    .solutions-title {
+        font-size: 22px;
+    }
+    
+    .solutions-subtitle {
+        font-size: 14px;
+    }
+    
+    .top-features-bar {
+        flex-direction: column; /* Stack all feature cards vertically */
+        align-items: center;
+        border: none; /* Remove bottom border */
+    }
+    
+    .top-solution-card {
+        margin: 5px 0;
+    }
+
+    .data-banner-text {
+        text-align: left;
+    }
+
+    .data-banner-highlight {
+        display: block; /* Force highlight to its own line */
+        margin-top: 5px;
+        margin-left: 0;
+    }
+
+    /* Critical: Stack the two main content cards */
+    .main-content-grid {
+        grid-template-columns: 1fr; 
+        gap: 30px;
+        padding: 15px;
+    }
+
+    /* Waterfall Diagram on mobile: center the main elements */
+    .waterfall-step {
+        flex-wrap: wrap; 
+        justify-content: center;
+        text-align: center;
+        /* Put the vendor and result on new lines */
+    }
+    .vendor-label {
+        width: auto;
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+    .tool-badge {
+        order: 1; /* Center the badge */
+    }
+    .step-result {
+        order: 2; /* Put result on its own line */
+        width: 100%;
+        margin-left: 0;
+        text-align: center;
+        margin-top: 5px;
+    }
+}
 /* === HOW IT WORKS SECTION === */
 .how-it-works-section {
     padding: 80px 0;
@@ -943,40 +1568,54 @@ a {
 }
 
 /* === FOOTER === */
+
 .main-footer {
     background-color: var(--bg-light);
-    padding: 60px 0 0;
+    /* Adjust padding to match the top space in the image */
+    padding: 30px 0 0; 
     color: var(--text-light);
     font-size: 14px;
 }
 
-.footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 40px;
-    margin-bottom: 40px;
-    border-bottom: 1px solid var(--border-light);
+.container {
+    /* Set max-width for content centering, adjust as needed */
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
+/* --- Footer Grid (Critical Layout Change: 5 Columns) --- */
+.footer-grid {
+    /* Changed to 5 columns with specific widths to match the design */
+    grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr; /* Brand, Integrations, Alt, Legal, Contact Us */
+    display: grid;
+    gap: 30px;
+    padding-bottom: 30px;
+}
+
+/* --- Columns, Headings, and Links --- */
 .footer-column h4 {
-    font-weight: 700;
+    font-weight: 600; /* Slightly less bold for a clean look */
     color: var(--text-dark);
     margin-bottom: 16px;
-    font-size: 14px;
+    font-size: 16px; /* Heading size adjustment */
 }
 
 .footer-links {
     list-style: none;
+    padding: 0; /* Remove default padding */
 }
 
 .footer-links li {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    display: flex; /* Allows inline positioning of text and badge */
+    align-items: center;
 }
 
 .footer-links a {
-    color: var(--text-light);
-    font-size: 13px;
+    color: var(--text-dark); /* Links are darker than the surrounding text in the image */
+    font-size: 14px;
+    text-decoration: none;
     transition: color var(--transition-normal);
 }
 
@@ -984,67 +1623,180 @@ a {
     color: var(--primary-cyan);
 }
 
+/* --- Brand Column Styling --- */
 .footer-brand {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    /* Reset gap to match image spacing */
 }
 
 .footer-logo {
+    /* Assume logo has text and icon, adjust height */
     height: 32px;
-    width: auto;
+    width: 100px;
 }
 
+.brand-description {
+    color: var(--text-dark);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- Social Icons Styling --- */
 .social-links {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
 .social-icon {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(0, 188, 212, 0.1);
+    background-color: var(--primary-cyan); /* Solid color in the image */
     border-radius: 50%;
-    color: var(--primary-cyan);
-    font-weight: 600;
-    font-size: 12px;
-    transition: all var(--transition-normal);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 16px; /* Adjusted size for the icon text */
+    text-decoration: none;
+    transition: background-color var(--transition-normal);
+    /* Specific colors for icons to match the design */
+    /* You would need to use specific class names (e.g., .facebook, .x) and colors here */
 }
+
+.social-icon.facebook { background-color: #4267b2; } /* Facebook blue */
+.social-icon.x { background-color: var(--black); } /* X black */
+.social-icon.linkedin { background-color: #0077b5; } /* LinkedIn blue */
+.social-icon.instagram { background-color: #c13584; } /* Instagram-like color */
 
 .social-icon:hover {
-    background-color: var(--primary-cyan);
-    color: white;
+    opacity: 0.8;
 }
 
-.footer-bottom {
+/* --- "Coming Soon" Badge Styling --- */
+.badge {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.coming-soon {
+    background-color: var(--success-light);
+    color: var(--success-dark);
+}
+
+/* --- Contact Us Column Styling --- */
+.footer-contact {
+    /* Ensure this column is aligned with the rest */
+}
+
+.contact-info {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-info li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.contact-info a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-normal);
+}
+
+.contact-info a:hover {
+    color: var(--primary-cyan);
+}
+
+.help-center {
+    font-weight: 600;
+}
+
+/* --- Chrome Extension Badge Styling (The most complex part) --- */
+.chrome-badge-link {
+    display: inline-block;
+    margin-top: 20px; /* Space from the contact info */
+    text-decoration: none;
+}
+
+.chrome-badge {
+    display: flex;
+    align-items: center;
+    background-color: var(--black);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 8px 15px;
+    width: fit-content;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: opacity var(--transition-normal);
+}
+
+.chrome-badge:hover {
+    opacity: 0.9;
+}
+
+.badge-text {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-right: 5px;
+}
+
+.badge-platform {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    margin-right: 10px;
+}
+
+.chrome-icon {
+    width: 24px;
+    height: 24px;
+    /* In the actual image, this is the multicolored Chrome logo */
+    filter: invert(1); /* Invert for a white placeholder if a real icon isn't used */
+    border-radius: 50%;
+}
+
+
+/* --- Disclaimer and Copyright Area (Bottom sections) --- */
+.disclaimer-area {
+    padding: 15px 0;
+    border-top: 1px solid var(--border-light);
+    text-align: center;
+}
+
+.disclaimer {
+    font-size: 10px;
+    color: var(--text-light);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.footer-copyright-area {
+    /* This needs to be a separate line to match the image structure */
     padding: 20px 0;
     text-align: center;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: var(--text-light);
+    background-color: #f0f8ff; /* A slightly lighter background for the bottom row if needed, but keeping the original bg_light for now */
+    border-top: 1px solid var(--border-light); /* The image shows a full line separating the disclaimer from the copyright area */
+    /* Removing the border-bottom from the grid section and adding a separate div structure to match the visual dividers */
 }
 
 .copyright {
     margin: 0;
-}
-
-.footer-legal-links {
-    display: flex;
-    gap: 20px;
-}
-
-.footer-legal-links a {
+    font-size: 12px;
     color: var(--text-light);
-    transition: color var(--transition-normal);
-}
-
-.footer-legal-links a:hover {
-    color: var(--primary-cyan);
 }
 
 /* === FLOATING ACTIONS === */

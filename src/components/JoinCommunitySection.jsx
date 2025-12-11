@@ -35,9 +35,9 @@ const JoinCommunitySection = () => (
                     </div>
                 </div>
                 
-                <div className="community-showcase">
+                {/* <div className="community-showcase">
                     <img src="/Product hunt banner image.png" alt="Community showcase" className="community-image" />
-                </div>
+                </div> */}
                 
                 <div className="cta-button-group">
                     <a href="#join" className="btn-primary">Start Your Free Trial</a>
